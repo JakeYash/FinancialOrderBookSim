@@ -1,0 +1,3 @@
+compile with:
+'c++ source.cpp queue.cpp order.cpp -o program -std=c++17'
+testing classes
