@@ -1,8 +1,27 @@
 #include "order.h"
 #include <iostream>
-#include <string_view>
+#include "money.h"
 
-constexpr std::string_view to_String(OrderType o)
+/* Default Constructor, default invalid values */
+
+Order::Order()
+{
+ oType = OrderType::Default; 
+ quantity = 0; price = 0;
+}
+
+
+/* Constructor with params */
+
+Order::Order(OrderType o, long q, long p)
+{
+ oType = o; quantity = q; price = p;
+}
+
+
+/* Helper for enum class, just gives strings */
+
+std::string to_String(OrderType o)
 {
  switch(o) {
   case OrderType::Buy: return "Buy";
@@ -11,59 +30,31 @@ constexpr std::string_view to_String(OrderType o)
  }
 }
 
-Order::Order(OrderType iorder, long iquantity, long iprice)
-{
- oType = iorder; quantity = iquantity; price = iprice;
-}
-
-Order::Order(const Order& o)
-{
- oType = o.oType; quantity = o.quantity; price = o.price;
-}
-
-Order& Order::operator=(const Order& o)
-{
- if (this != &o)
- {
-  oType = o.oType;
-  quantity = o.quantity;
-  price = o.price;
- }
- return *this;
-}
-
+/* Getters */
 OrderType Order::getOType() const
 {
  return oType;
 }
-
 long Order::getPrice() const
 {
  return price;
 }
+long Order::getQuant() const { return quantity; }
+
+/* Prints the Order */
 
 void Order::printOrder() const
 { 
- std::cout << to_String(oType) << " order for " << quantity << " shares at " << price << " cents.\n";
+ std::cout << to_String(oType) << " order for " 
+ << quantity << " shares at " << centsToDollars(price);
 }
 
 
-int buyFirstMatch(Order& b, Order& s)
+/* Core of matching function, assumes the prices match and reduces quantities accordingly */
+
+void match(Order& b, Order& s)
 {
- if (b.price < s.price) { return 0; }
- else
- {
-  if (b.quantity > s.quantity) { b.quantity -= s.quantity; s.quantity = 0; return 1; }
-  else { s.quantity -= b.quantity; s.quantity = 0; return 1; }
- }
+ if (b.quantity > s.quantity) { b.quantity -= s.quantity; s.quantity = 0; }
+ else { s.quantity -= b.quantity; b.quantity = 0; }
 }
 
-int sellFirstMatch(Order& s, Order& b)
-{
- if (b.price < s.price) { return 0; }
- else
- {
-  if (b.quantity > s.quantity) { b.quantity -= s.quantity; s.quantity = 0; return 1; }
-  else { s.quantity -= b.quantity; s.quantity = 0; return 1; }
- }
-}

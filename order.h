@@ -1,9 +1,10 @@
 #ifndef ORDER
 #define ORDER
 
-enum OrderType{
+enum class OrderType{
  Buy,
- Sell
+ Sell,
+ Default
 };
 
 class Order{
@@ -13,15 +14,31 @@ private:
  long price;
 
 public:
- Order() = default;
+
+ //All the defaults are just to be explicit, there are no dynamic attributes
+ //so custom definitions are unnecessary.
+
+ Order();
+
  Order(OrderType, long, long);
- Order(const Order&);
+
+ ~Order() = default;
+
+ Order(const Order&) = default;
+ Order& operator=(const Order&) = default;
+
+ Order(Order&&) = default;
+ Order& operator=(Order&&) = default;
+
+
+
  void printOrder() const;
  long getPrice() const;
+ long getQuant() const;
  OrderType getOType() const;
- Order& operator=(const Order& o);
- friend int buyFirstMatch(Order&, Order&);
- friend int sellFirstMatch(Order&, Order&);
+
+ // friend function allows for access to priv attributes
+ friend void match(Order&, Order&);
 
 
 };

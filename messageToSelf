@@ -1,3 +1,0 @@
-atch incoming bid with min ask, repeatedly if quantity left, (on every match check the incoming bid and repeat until quantity = 0, or quantity doesnt change, meaning it couldn't find a match, just add it to map/Q), make it return 1 for success, 0 for fail
-Match incomind ask with max bid, repeatedly if quantity left. Same idea. Repeat part is outside of the match function, and is part of the addBid or addAsk function, same with adding to map/Q
-match func just takes a bid and an ask, and adjusts quantities if possible, returning if it worked or not.
